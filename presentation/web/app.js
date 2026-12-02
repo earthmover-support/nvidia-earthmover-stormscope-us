@@ -248,7 +248,7 @@
     let idle;
     const touched = () => {
       clearTimeout(idle);
-      idle = setTimeout(() => map.easeTo({ center, zoom: home, duration: 1500 }), (cam.idle_reset_s ?? 30) * 1000);
+      idle = setTimeout(() => map.easeTo({ center, zoom: home, duration: 1500 }), (cam.idle_reset_s ?? 600) * 1000);
     };
     let held = false; // a finger or mouse button is down on the globe
     let wheelAt = 0; // a wheel zoom is queued until MapLibre's next frame
@@ -276,7 +276,7 @@
     // "you are here" marker; moved by locate()
     const m = el("div", "station");
     m.append(el("i"), el("span"));
-    hereMarker = new maplibregl.Marker({ element: m, anchor: "left", offset: [-11, 0] }).setLngLat([S.here.lon, S.here.lat]);
+    hereMarker = new maplibregl.Marker({ element: m, anchor: "left", offset: [-11, 0], subpixelPositioning: true }).setLngLat([S.here.lon, S.here.lat]);
     renderHere();
     hereMarker.addTo(map);
   }

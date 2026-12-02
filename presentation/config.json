@@ -35,7 +35,7 @@
     "Los Angeles":   { "lat": 34.0522, "lon": -118.2437, "timezone": "America/Los_Angeles" }
   },
   "camera": { "lon": -96.0, "lat": 38.5, "zoom": 3.3, "pitch": 32, "sway_deg": 10, "sway_period_s": 120,
-              "cover": [-125, 24, -67, 50], "min_zoom": 2, "max_zoom": 8.5, "idle_reset_s": 30 },
+              "cover": [-125, 24, -67, 50], "min_zoom": 2, "max_zoom": 8.5, "idle_reset_s": 600 },
 
   "viewer_url": "https://nvidia-sc26-chicago-viewer.earthmover.io/",
   "qr_tile": { "z": 5, "x": 8, "y": 11, "size": 512 },
