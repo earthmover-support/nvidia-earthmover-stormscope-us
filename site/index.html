@@ -87,7 +87,7 @@
     <div class="row"><div id="lead"></div><button id="collapse" aria-controls="panel" aria-expanded="true" title="Collapse panel">▴</button></div>
     <div class="row" style="margin-top: 8px"><button id="play">❚❚</button><input id="slider" type="range" min="0" value="0" step="1"></div>
   </div>
-  <div id="demo">Temporary demo pipeline for GTC-DC. It goes offline after the event.<a id="blog" hidden target="_blank" rel="noopener"> Read the blog post</a></div>
+  <div id="demo">Temporary demo pipeline for AGU26. It goes offline after the event.<a id="blog" hidden target="_blank" rel="noopener"> Read the blog post</a></div>
   <div id="status">Loading inits…</div>
 </div>
 <script type="module">
@@ -116,6 +116,7 @@ const INIT_STEP_MS = 5 * 60000;
 // (the booth QR code adds it); it decides day or night for the starting composite, the demo
 // note, and the time zone when the browser reports none.
 const VENUES = {
+  "San Francisco": [37.7749, -122.4194, "America/Los_Angeles"],
   "Washington DC": [38.9072, -77.0369, "America/New_York"],
   "Chicago": [41.8781, -87.6298, "America/Chicago"],
   "Denver": [39.7392, -104.9903, "America/Denver"],
@@ -124,7 +125,7 @@ const VENUES = {
   "Los Angeles": [34.0522, -118.2437, "America/Los_Angeles"],
 };
 const asked = new URLSearchParams(location.search).get("location");
-const EVENT = Object.hasOwn(VENUES, asked ?? "") ? asked : "Washington DC";
+const EVENT = Object.hasOwn(VENUES, asked ?? "") ? asked : "San Francisco";
 const [VENUE_LAT, VENUE_LON, VENUE_TZ] = VENUES[EVENT];
 
 // Keep tiles across variable switches and reloads; see sw.js.

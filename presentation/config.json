@@ -25,8 +25,9 @@
   "hold_first_ms": 2000,
   "hold_ms": 2000,
   "attract_reset_s": 180,
-  "location": "Washington DC",
+  "location": "San Francisco",
   "venues": {
+    "San Francisco": { "lat": 37.7749, "lon": -122.4194, "timezone": "America/Los_Angeles" },
     "Washington DC": { "lat": 38.9072, "lon": -77.0369,  "timezone": "America/New_York" },
     "Chicago":       { "lat": 41.8781, "lon": -87.6298,  "timezone": "America/Chicago" },
     "Denver":        { "lat": 39.7392, "lon": -104.9903, "timezone": "America/Denver" },

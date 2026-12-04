@@ -886,7 +886,7 @@
         .replace("{z}", q.z).replace("{y}", q.y).replace("{x}", q.x);
       type = setQR("qrTiles", new URL(url, location.href).href); // hosted tile_base is relative
     }
-    // always pass the venue: the phone viewer can't read config.json and defaults to Washington DC
+    // always pass the venue: the phone viewer can't read config.json and defaults to San Francisco
     const viewer = `${c.viewer_url}?location=${encodeURIComponent(venue().name)}`;
     setQR("qrViewer", viewer, type);
   }

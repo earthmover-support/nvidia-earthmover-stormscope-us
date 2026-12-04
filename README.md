@@ -15,6 +15,7 @@ GitHub release with notes on what ran.
 |---|---|---|
 | SC26 Chicago, McCormick Place | 2026-11-15/20 | [`sc26-chicago`](https://github.com/earthmover-support/nvidia-earthmover-stormscope-us/releases/tag/sc26-chicago) |
 | GTC DC, Washington DC | 2026-11-30/12-03 | [`gtc-dc-2026`](https://github.com/earthmover-support/nvidia-earthmover-stormscope-us/releases/tag/gtc-dc-2026) |
+| AGU26 San Francisco, Moscone Center | 2026-12-07/11 | [`agu26-sf`](https://github.com/earthmover-support/nvidia-earthmover-stormscope-us/releases/tag/agu26-sf) |
 
 ## Locations
 

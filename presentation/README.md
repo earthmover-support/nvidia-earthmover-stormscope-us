@@ -82,7 +82,7 @@ The page takes "here" from the first of these that applies:
 2. `?location=<name>` in the page URL, for example `?location=Denver`. Use it to run one
    screen at another location without a config edit. The camera shifts so that the
    location stays on screen. See [Locations](../README.md#locations).
-3. `location` in `config.json`, which is `"Washington DC"`.
+3. `location` in `config.json`, which is `"San Francisco"`.
 
 Options 2 and 3 name an entry in `venues` (`lat`, `lon`, `timezone`), the location
 chips on slide 8. Add a new location there first, and to `VENUES` in
@@ -137,7 +137,7 @@ chips on slide 8. Add a new location there first, and to `VENUES` in
 6. **QR code.** `viewer_url` in `config.json` sets the first QR code on the last panel,
    slide 8.
 7. **Time zone.** The page shows every time in the venue's `timezone` from `venues` in
-   `config.json`, `America/Chicago` for SC26. The booth machine's and the hosted viewer's time zone settings have
+   `config.json`, `America/Los_Angeles` for AGU26. The booth machine's and the hosted viewer's time zone settings have
    no effect. Only the SQL `WHERE time = TIMESTAMP '{init}'` stays in UTC.
 8. **Offline backup.** With tiles and SQL up, save a fallback in case the venue has no
    internet:
