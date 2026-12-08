@@ -30,7 +30,7 @@ In the [Brev Console](https://brev.nvidia.com), open **Launchables → Create La
 |---|---|
 | Software configuration | **VM Mode**, Jupyter off. Setup script: paste the full contents of `scripts/brev_setup.sh`. |
 | Source | **I don't have any code files.** The setup script clones the repo itself, to a fixed path. |
-| Default hardware configuration | 1x L40S (or any GPU with BF16 and 16 GB or more; see [GPU.md](GPU.md#single-gpu-types-below-10h)). Prefer **AWS us-east-1** when the location is offered: the GOES-19 bucket and Arraylake are there (see `AGENTS.md`). Disk: 200 GB; 120 GB also worked (101 GB in use once running: the pulled container is about 44 GB, plus the committed dependency layer, weights and caches). |
+| Default hardware configuration | 1x L40S (or any GPU with BF16 and 16 GB or more; see [GPU.md](GPU.md#single-gpu-types-below-10h)). Prefer **AWS us-east-1** when the location is offered: the GOES-19 bucket and Arraylake are there (see `AGENTS.md`). Disk: at least 120 GB (101 GB in use once running: the pulled container is about 44 GB, plus the committed dependency layer, weights and caches). |
 | Network | Nothing to expose. The pipeline only makes outgoing connections. |
 | Launch parameters | The four setup values below. |
 
