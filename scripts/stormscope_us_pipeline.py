@@ -1034,7 +1034,13 @@ class StormScopeUSPipeline:
         self.geometry.get(np.datetime64("2026-06-21T18:00"))  # evicted by the first run
         # Keep each frame until the init 10 min later has reused it (+10 min margin).
         keep = self.n_frames * self.frame_step + timedelta(minutes=10)
-        self.goes = FrameCache(GOES(satellite=GOES_SATELLITE, scan_mode=GOES_SCAN_MODE), keep)
+        # cache=False: each download goes to a temp dir that GOES deletes after the call (the
+        # data is already in memory). With the default cache=True every MCMIPC file stays on
+        # disk (~150 GB in four weeks), and a full disk then makes every fetch fail with
+        # xarray's "did not find a match in any of xarray's currently installed IO backends".
+        self.goes = FrameCache(
+            GOES(satellite=GOES_SATELLITE, scan_mode=GOES_SCAN_MODE, cache=False), keep
+        )
 
     @property
     def n_frames(self) -> int:
