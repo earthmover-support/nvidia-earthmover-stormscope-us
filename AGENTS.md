@@ -19,18 +19,6 @@ stream each forecast step into Icechunk on Arraylake
 a phone viewer through the Arraylake tiles service. US only; nothing of the EU setup
 is kept besides its structure.
 
-## File tree
-
-```
-.
-├── scripts/        # GPU pipeline: GOES-19 fetch -> StormScope-US inference -> Icechunk/Arraylake ingest
-├── presentation/   # booth screen: web app (MapLibre globe, explainer panels, live SQL), its local server, and Vercel functions for the hosted copy
-├── site/           # static MapLibre globe hosted on Vercel: init/variable selector, lead-time playback
-├── docs/           # end-to-end latency, stage by stage, with every improvement measured
-├── pyproject.toml  # uv project; `gpu` extra adds NATTEN + earth2grid for linux+CUDA
-└── README.md       # overview, viz/tiles setup, how to run the pipeline
-```
-
 ## docs/
 
 - `END2END_NEARREALTIME_PERFORMANCE.md`: latency of each stage from GOES-19 scan to the forecast playing in the browser. Baseline = the Berlin setup migrated to the US; every later change is measured on its own (before/after) and logged there.
