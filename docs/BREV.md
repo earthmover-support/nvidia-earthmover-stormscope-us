@@ -30,7 +30,7 @@ In the [Brev Console](https://brev.nvidia.com), open **Launchables → Create La
 |---|---|
 | Software configuration | **VM Mode**, Jupyter off. Setup script: paste the full contents of `scripts/brev_setup.sh`. |
 | Source | **I don't have any code files.** The setup script clones the repo itself, to a fixed path. |
-| Default hardware configuration | 1x L40S (or any GPU with BF16 and 16 GB or more; see [GPU.md](GPU.md#single-gpu-types-below-10h)). Prefer **AWS us-east-1** when the location is offered: the GOES-19 bucket and Arraylake are there (see `AGENTS.md`). Disk: 200 GiB (the container is about 25 GB). |
+| Default hardware configuration | 1x L40S (or any GPU with BF16 and 16 GB or more; see [GPU.md](GPU.md#single-gpu-types-below-10h)). Prefer **AWS us-east-1** when the location is offered: the GOES-19 bucket and Arraylake are there (see `AGENTS.md`). Disk: at least 120 GB (101 GB in use once running: the pulled container is about 44 GB, plus the committed dependency layer, weights and caches). |
 | Network | Nothing to expose. The pipeline only makes outgoing connections. |
 | Launch parameters | The four setup values below. |
 
@@ -47,6 +47,10 @@ Never store the token as a parameter default. Brev keeps launchable defaults in 
 launchable itself.
 
 ## Deploy and watch
+
+Brev picks the region, so a VM can land outside us-east-1. A test VM in us-east-2
+(December 2026) published each forecast about 5 min after its scan's nominal time, the
+same as earlier runs in the repo, so the extra cross-region round trips did not change the latency.
 
 Deploy the launchable and fill in the setup values. The setup log ends with
 `[brev-setup] ... started`. Then, on the VM (`brev shell <instance>`):
